@@ -16,7 +16,11 @@ public class UserController {
     private UserService service;
 
     //create
-
+    @PostMapping(value = "/new")
+    public ResponseEntity<User> insert(@RequestBody User user){
+        User user1 = service.insert(user);
+        return ResponseEntity.ok().body(user1);
+    }
 
     //read
     @GetMapping(value = "/{id}")
@@ -45,4 +49,9 @@ public class UserController {
     }
 
     //delete
+    @DeleteMapping(value = "/{id}")
+    public ResponseEntity<Void> delete(@PathVariable Long id){
+        service.delete(id);
+        return ResponseEntity.ok().build();
+    }
 }

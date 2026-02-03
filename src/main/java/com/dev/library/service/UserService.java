@@ -53,7 +53,7 @@ public class UserService {
     }
 
     //delete
-    public void delete(Long id, User user){
+    public void delete(Long id){
         try {
             User user1 = repository.getReferenceById(id);
             repository.delete(user1);

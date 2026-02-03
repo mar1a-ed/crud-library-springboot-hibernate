@@ -16,7 +16,7 @@ public class LoanService {
     private LoanRepository repository;
 
     //create
-    
+
     //read
     public Loan findById(Long id){
         Optional<Loan> loan = repository.findById(id);
